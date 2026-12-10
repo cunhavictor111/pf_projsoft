@@ -1,5 +1,6 @@
 package br.insper.api.eventos;
 import br.insper.api.eventos.dto.EventoRequestDTO;
+import br.insper.api.eventos.dto.EventoUpdateDTO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
@@ -12,15 +13,15 @@ public class EventoService {
     public EventoService(EventoRepository repository) { this.repository = repository; }
 
     public Evento create(EventoRequestDTO dto, String usuario) {
-        return repository.save(new Evento(dto.titulo(), dto.descricao(), usuario, dto.dataEvento(),dto.local()));
+        return repository.save(new Evento(dto.titulo(), dto.descricao(), usuario, dto.dataEvento(), dto.local(), dto.emailOrganizador()));
     }
     public List<Evento> list() { return repository.findAll(); }
     public Evento find(Long id) {
         return repository.findById(id).orElseThrow(() ->
-            new ResponseStatusException(HttpStatus.NOT_FOUND, "Recurso não encontrado"));
+            new ResponseStatusException(HttpStatus.NOT_FOUND, "Evento não encontrado"));
     }
     @Transactional
-    public Evento update(Long id, EventoRequestDTO dto, String usuario) {
+    public Evento update(Long id, EventoUpdateDTO dto, String usuario) {
         Evento evento = find(id);
         if (!evento.getCriadoPor().equals(usuario)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Somente o criador pode editar");

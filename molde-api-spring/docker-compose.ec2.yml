@@ -1,0 +1,23 @@
+services:
+  postgres:
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+  caddy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    environment:
+      API_HOST: ${API_HOST:?Configure API_HOST no .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f5ee">
+    <title>Agenda de eventos</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <a class="brand" href="/" aria-label="Agenda de eventos, início">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <span>Agenda<span class="brand-detail"> de eventos</span></span>
+        </a>
+        <div id="account" class="account" hidden>
+          <span id="account-name"></span>
+          <button id="logout" class="button secondary" type="button">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Gerencie seus eventos</h1>
+        <p>Organize datas, locais e contatos em uma só agenda.</p>
+      </section>
+
+      <p id="error" class="feedback error" role="alert" hidden></p>
+      <p id="status" class="feedback status" role="status" hidden></p>
+
+      <section id="welcome" class="panel welcome" aria-labelledby="welcome-title" hidden>
+        <h2 id="welcome-title">Acesse a agenda</h2>
+        <p>Entre para cadastrar, consultar e excluir eventos.</p>
+        <button id="login" class="button primary" type="button">Entrar com Auth0</button>
+      </section>
+
+      <div id="dashboard" class="dashboard" hidden>
+        <section class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Novo evento</h2>
+          <form id="event-form">
+            <fieldset id="event-fields">
+              <label for="titulo">Título</label>
+              <input id="titulo" name="titulo" placeholder="Ex. Semana de Tecnologia" maxlength="120" required>
+              <label for="descricao">Descrição</label>
+              <textarea id="descricao" name="descricao" placeholder="Sobre o evento" rows="3" maxlength="1000" required></textarea>
+              <label for="dataEvento">Data e hora</label>
+              <input id="dataEvento" name="dataEvento" type="datetime-local" required>
+              <label for="local">Local</label>
+              <input id="local" name="local" placeholder="Ex. Auditório principal" maxlength="255" required>
+              <label for="emailOrganizador">E-mail do organizador</label>
+              <input id="emailOrganizador" name="emailOrganizador" type="email" placeholder="organizador@exemplo.com" maxlength="254" required>
+            </fieldset>
+            <button id="save" class="button primary" type="submit">Criar evento</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-title">
+          <div class="list-header">
+            <h2 id="list-title">Eventos cadastrados</h2>
+            <button id="refresh" class="button secondary" type="button">Atualizar</button>
+          </div>
+          <p id="empty" class="empty" hidden>Nenhum evento cadastrado. Use o formulário para criar o primeiro.</p>
+          <ul id="events" class="events"></ul>
+        </section>
+      </div>
+
+      <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-message">
+        <h2 id="delete-title">Excluir evento?</h2>
+        <p id="delete-message"></p>
+        <form method="dialog" class="dialog-actions">
+          <button class="button secondary" value="cancel" autofocus>Cancelar</button>
+          <button class="button danger" value="delete">Excluir evento</button>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

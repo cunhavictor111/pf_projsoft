@@ -18,13 +18,16 @@ public class Evento {
     private LocalDateTime dataEvento;
     @Column(nullable = false, updatable = true)
     private String local;
+    @Column(length = 254)
+    private String emailOrganizador;
 
     protected Evento() {} // JPA
-    public Evento(String titulo, String descricao, String criadoPor, LocalDateTime dataEvento, String local) {
+    public Evento(String titulo, String descricao, String criadoPor, LocalDateTime dataEvento, String local, String emailOrganizador) {
         atualizar(titulo, descricao);
         this.criadoPor = criadoPor;
         this.dataEvento = dataEvento;
         this.local = local;
+        this.emailOrganizador = emailOrganizador;
     }
     public void atualizar(String nome, String descricao) {
         this.titulo = nome;
@@ -44,6 +47,10 @@ public class Evento {
 
     public String getLocal() {
         return local;
+    }
+
+    public String getEmailOrganizador() {
+        return emailOrganizador;
     }
 
     public void setTitulo(String titulo) {

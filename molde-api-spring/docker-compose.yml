@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD no .env}
       POSTGRES_DB: ${DB_NAME:-api}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PUBLISHED_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -16,12 +16,18 @@ services:
       retries: 10
   api:
     build: .
-    env_file: .env
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
+      DB_USER: ${DB_USER:-appuser}
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD no .env}
+      DB_NAME: ${DB_NAME:-api}
+      AUTH0_ISSUER: ${AUTH0_ISSUER:?Configure AUTH0_ISSUER no .env}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:?Configure AUTH0_AUDIENCE no .env}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      DDL_AUTO: ${DDL_AUTO:-update}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:${API_PUBLISHED_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy

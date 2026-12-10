@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/eventos")
+@RequestMapping({"/evento", "/eventos"})
 public class EventoController {
     private final EventoService service;
     public EventoController(EventoService service) { this.service = service; }
@@ -27,9 +27,13 @@ public class EventoController {
         return EventoResponseDTO.from(service.find(id));
     }
     @PutMapping("/{id}")
-    public EventoResponseDTO update(@PathVariable Long id, @Valid @RequestBody EventoRequestDTO dto, @AuthenticationPrincipal Jwt jwt) {
+    public EventoResponseDTO update(@PathVariable Long id, @Valid @RequestBody EventoUpdateDTO dto, @AuthenticationPrincipal Jwt jwt) {
         return EventoResponseDTO.from(service.update(id, dto, jwt.getSubject()));
     }
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteByQuery(@RequestParam Long id) { service.delete(id); }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) { service.delete(id); }
